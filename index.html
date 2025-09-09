@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syntax Terror - Code for life!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Syntax Terror website</h1>
+    <p id="tagline"></p>
+    <button id="darkModeToggle">🌙 Dark Mode</button>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#contact">Contact</a>
+    
+  </nav>
+
+  <div class="container">
+    <section id="about" class="fade-in">
+      <h2>About</h2>
+      <p>We are coders.</p>
+    </section>
+
+    <section id="skills" class="fade-in">
+      <h2>Skills</h2>
+      <p>We have skills.</p>
+    </section>
+
+    <section id="projects" class="fade-in">
+      <h2>Projects</h2>
+      <p>🔐 Security Assessment of Networks and Servers</p> 
+Description:
+Conducted a comprehensive security analysis of a fictitious company’s network. Identified vulnerabilities using tools such as Nmap, Nessus, and Wireshark. Proposed and documented concrete improvement measures to strengthen security.
+    </p>Tools/Technologies: Nmap, Nessus, Wireshark, Windows Server, Ubuntu
+Purpose: Practice identifying and managing security weaknesses in IT environments.</p>
+
+  </p>🛡️ Firewall Implementation and Network Segmentation
+Description:
+Designed and implemented a secure network structure using a pfSense firewall. Created firewall rules and network zones (DMZ, internal networks) to minimize the risk of intrusions.
+
+</p>Tools/Technologies: pfSense, VirtualBox, Wireshark
+Purpose: Learn practical firewall configuration and secure network design.</p>
+
+🧯 Simulated Incident Response in a SOC Environment
+Description:
+Participated in a roleplay scenario simulating a cyberattack. Analyzed logs, identified the attack vector, isolated the threat, and documented the incident timeline. Worked in a team following the incident response process.
+
+</p>Tools/Technologies: Splunk, ELK Stack, Windows Event Viewer
+Purpose: Practice acting quickly and systematically during an IT security incident.</p>
+
+</p>💣 Basic Penetration Testing
+Description:
+Performed a controlled penetration test against a test environment using Kali Linux. Utilized tools such as Metasploit and Burp Suite to identify vulnerabilities in web applications and servers.
+
+<p>Tools/Technologies: Kali Linux, Metasploit, Burp Suite
+Purpose: Gain understanding of how attackers operate and how to defend against them.</p>
+    </section>
+
+    <section id="timeline" class="fade-in">
+      <h2>Timeline</h2>
+      <p>Placeholder for timeline.</p>
+    </section>
+
+    <section id="contact" class="fade-in">
+      <h2>Contact</h2>
+      <p>Placeholder for contact info.</p>
+    </section>
+  </div>
+<link href="123.css" rel="stylesheet">
+
+<div class="scroll-container">
+  <img src="images/ChatGPT_Image_9_sep._2025_09_53_23.png" alt="photo1">
+  <img src="images/ChatGPT_Image_9_sep._2025_09_53_35.png" alt="photo2">
+  <img src="images/ChatGPT_Image_9_sep._2025_09_53_36.png" alt="photo3">
+  <img src="images/ChatGPT_Image_9_sep._2025_09_53_38.png" alt="photo4">
+  <img src="images/hoodie_profile.png" alt="photo5">
+</div>
+  <footer>
+    <p>&copy; Syntax Terror</p>
+  </footer>
+
+  <button id="scrollTopBtn" title="Go to top">↑ Top</button>
+
+  <script>
+document.addEventListener("DOMContentLoaded", function() {
+  // Dark mode toggle
+  const toggleBtn = document.getElementById("darkModeToggle");
+  toggleBtn.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+    toggleBtn.textContent =
+      document.body.classList.contains("dark-mode")
+        ? "☀️ Light Mode"
+        : "🌙 Dark Mode";
+  });
+
+  // Typewriter effect for tagline
+  const taglineElement = document.getElementById("tagline");
+  const text = "Welcome to our world of code!";
+  let index = 0;
+  function typeEffect() {
+    if (index < text.length) {
+      taglineElement.textContent += text.charAt(index);
+      index++;
+      setTimeout(typeEffect, 80);
+    }
+  }
+  typeEffect();
+
+  // Fade-in effect
+  const faders = document.querySelectorAll(".fade-in");
+  const appearOptions = { threshold: 0.2 };
+  const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    });
+  }, appearOptions);
+  faders.forEach(fader => {
+    appearOnScroll.observe(fader);
+  });
+
+  // Scroll to top button
+  const scrollBtn = document.getElementById("scrollTopBtn");
+  window.addEventListener("scroll", function() {
+    scrollBtn.style.display =
+      (document.documentElement.scrollTop > 200 || document.body.scrollTop > 200)
+        ? "block"
+        : "none";
+  });
+  scrollBtn.addEventListener("click", function() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+</script>
+</body>
+</html>
